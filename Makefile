@@ -1,10 +1,21 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Iinclude
+CFLAGS = -Wall -Wextra -I./include
+TARGET = calculatrice
+SRC = src/main.c src/operations.c
+OBJ = $(SRC:.c=.o)
 
-all: mon_programme
+all: $(TARGET)
 
-mon_programme: src/main.c src/operations.c
-	$(CC) $(CFLAGS) src/main.c src/operations.c -o mon_programme
+$(TARGET): $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f mon_programme
+	rm -f $(OBJ) $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: all clean run
