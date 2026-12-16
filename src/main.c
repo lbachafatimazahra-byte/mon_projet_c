@@ -2,7 +2,7 @@
 #include "operations.h"
 
 int main() {
-    int a = 10, b = 5;
+    int a = 20, b = 5;
 
     printf("Addition: %d\n", addition(a, b));
     printf("Soustraction: %d\n", soustraction(a, b));
